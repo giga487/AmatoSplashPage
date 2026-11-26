@@ -6,7 +6,15 @@
 <section class="demo-stage-page ultima-pixel-page">
     <div class="ultima-pixel-bar">
         <a class="back-to-demos" href="demos">&larr; Back to demos</a>
-        <a class="back-to-demos" href="@StandaloneUrl" target="_blank" rel="noopener noreferrer">Open standalone <span aria-hidden="true">&#8599;</span></a>
+        <div class="ultima-pixel-actions">
+            <button
+                type="button"
+                class="ultima-pixel-fs-btn"
+                onclick="var s=document.getElementById('ultima-pixel-stage');if(!document.fullscreenElement){s?.requestFullscreen?.();}else{document.exitFullscreen?.();}">
+                Fullscreen
+            </button>
+            <a class="back-to-demos" href="@StandaloneUrl" target="_blank" rel="noopener noreferrer">Open standalone <span aria-hidden="true">&#8599;</span></a>
+        </div>
     </div>
 
     <div class="ultima-pixel-header">
@@ -16,7 +24,7 @@
         </FluentText>
     </div>
 
-    <div class="ultima-pixel-stage">
+    <div id="ultima-pixel-stage" class="ultima-pixel-stage">
         <iframe
             class="ultima-pixel-iframe"
             src="@EmbedUrl"
@@ -27,9 +35,10 @@
     </div>
 
     <p class="ultima-pixel-hint">
-        <strong>Right-click &amp; hold</strong> to walk or run &middot;
-        <strong>Double-click character</strong> (or <strong>Alt+P</strong>) to toggle Paperdoll &middot;
-        <strong>Type + Enter</strong> for local overhead chat
+        <strong>Right-click &amp; hold</strong> walk/run &middot;
+        <strong>Tab</strong> War/Peace &middot;
+        <strong>Ctrl+B / Ctrl+S</strong> Bow/Salute &middot;
+        <strong>Type + Enter</strong> chat or animations (<code>attack</code>, <code>cleave</code>, <code>sweep</code>, <code>jab</code>, <code>cast</code>, <code>area</code>, <code>bow</code>, <code>salute</code>, <code>hit</code>, <code>die</code>, <code>help</code>)
     </p>
 </section>
 
