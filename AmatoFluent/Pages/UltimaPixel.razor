@@ -1,0 +1,54 @@
+@page "/ultima-pixel"
+@inject NavigationManager Navigation
+
+<PageTitle>Ultima Pixel Sandbox</PageTitle>
+
+<section class="demo-stage-page ultima-pixel-page">
+    <div class="ultima-pixel-bar">
+        <a class="back-to-demos" href="demos">&larr; Back to demos</a>
+        <a class="back-to-demos" href="@StandaloneUrl" target="_blank" rel="noopener noreferrer">Open standalone <span aria-hidden="true">&#8599;</span></a>
+    </div>
+
+    <div class="ultima-pixel-header">
+        <FluentText Block="true" As="TextTag.H1" Size="TextSize.Size700" Weight="TextWeight.Semibold">Ultima Pixel Sandbox</FluentText>
+        <FluentText Block="true" As="TextTag.Paragraph" Size="TextSize.Size300">
+            ClassicUO compiled to .NET 10 WebAssembly AOT running completely serverless via an in-memory UO loopback socket and a 100% original dark-medieval pixel-art MUL/IDX asset pack.
+        </FluentText>
+    </div>
+
+    <div class="ultima-pixel-stage">
+        <iframe
+            class="ultima-pixel-iframe"
+            src="@EmbedUrl"
+            title="Ultima Pixel Sandbox"
+            allow="fullscreen; autoplay"
+            loading="eager">
+        </iframe>
+    </div>
+
+    <p class="ultima-pixel-hint">
+        <strong>Right-click &amp; hold</strong> to walk or run &middot;
+        <strong>Double-click character</strong> (or <strong>Alt+P</strong>) to toggle Paperdoll &middot;
+        <strong>Type + Enter</strong> for local overhead chat
+    </p>
+</section>
+
+@code {
+    private const string ProductionBaseUrl = "https://giga487.github.io/ultima-pixel-poc/";
+    private const string LocalBaseUrl = "http://127.0.0.1:8090/";
+
+    private bool IsLocalHost
+    {
+        get
+        {
+            if (Uri.TryCreate(Navigation.BaseUri, UriKind.Absolute, out Uri? uri))
+            {
+                return uri.IsLoopback;
+            }
+            return false;
+        }
+    }
+
+    private string StandaloneUrl => IsLocalHost ? LocalBaseUrl : ProductionBaseUrl;
+    private string EmbedUrl => $"{StandaloneUrl}?embed=1";
+}
